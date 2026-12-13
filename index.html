@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Apex Climb 3D — Off-Road Hill Racing</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/garage.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- Global Top Bar (visible on menu sub-screens) -->
+  <header id="global-topbar" class="topbar d-none">
+    <div class="container-fluid d-flex align-items-center justify-content-between px-3 py-2">
+      <div class="d-flex align-items-center gap-2">
+        <button id="btn-back-menu" class="btn btn-outline-light btn-sm topbar-back-btn">
+          <i class="bi bi-arrow-left"></i> Menu
+        </button>
+        <h2 id="topbar-title" class="topbar-title mb-0 ms-2">GARAGE</h2>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="coin-pill" title="Total Coins">
+          <img src="assets/icons/coin.svg" alt="Coins" class="icon-20">
+          <span class="js-coin-balance">0</span>
+        </div>
+        <button id="btn-topbar-play" class="btn btn-warning btn-sm fw-bold px-3">
+          <i class="bi bi-play-fill"></i> PLAY
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 1. MAIN MENU SCREEN ================= -->
+  <section id="screen-menu" class="app-screen active">
+    <canvas id="menu-bg-canvas"></canvas>
+    <div class="menu-backdrop-gradient"></div>
+
+    <div class="container menu-container position-relative">
+      <!-- Header bar -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 pb-2">
+        <div class="brand-lockup">
+          <span class="brand-badge">3D PHYSICS EDITION</span>
+          <h1 class="brand-title mb-0">APEX <span>CLIMB</span></h1>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <div class="stat-chip">
+            <img src="assets/icons/trophy.svg" alt="Record" class="icon-22">
+            <div>
+              <small>BEST RECORD</small>
+              <strong id="menu-best-distance">0 m</strong>
+            </div>
+          </div>
+          <div class="coin-pill coin-pill-lg">
+            <img src="assets/icons/coin.svg" alt="Coins" class="icon-24">
+            <span class="js-coin-balance">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Hero + Current Loadout + Navigation -->
+      <div class="row g-4 align-items-center my-auto py-3">
+        <!-- Left: Active Setup & Big Play -->
+        <div class="col-lg-5">
+          <div class="glass-card p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge text-bg-warning text-dark fw-bold">ACTIVE SETUP</span>
+              <span class="text-secondary small" id="menu-total-runs">0 Runs</span>
+            </div>
+
+            <div class="loadout-preview mb-3">
+              <div class="loadout-row">
+                <img src="assets/vehicles/vehicle-emblems.svg" alt="Vehicle" class="icon-32">
+                <div class="flex-grow-1">
+                  <small class="text-secondary d-block">VEHICLE</small>
+                  <strong id="menu-active-vehicle" class="fs-5">Trail Buggy</strong>
+                </div>
+                <button class="btn btn-sm btn-outline-warning js-nav-btn" data-target="garage">Tune</button>
+              </div>
+              <div class="loadout-row mt-2">
+                <img src="assets/maps/map-badges.svg" alt="Map" class="icon-32">
+                <div class="flex-grow-1">
+                  <small class="text-secondary d-block">TRACK / MAP</small>
+                  <strong id="menu-active-map" class="fs-5">Countryside</strong>
+                </div>
+                <button class="btn btn-sm btn-outline-info js-nav-btn" data-target="maps">Change</button>
+              </div>
+            </div>
+
+            <button id="btn-menu-play" class="btn btn-play-hero w-100 py-3 mb-3">
+              <i class="bi bi-play-circle-fill me-2"></i> PLAY RACE
+            </button>
+
+            <div class="controls-mini-hint text-center small text-secondary">
+              <span class="kbd-tag">D / →</span> Gas &nbsp;|&nbsp;
+              <span class="kbd-tag">A / ←</span> Brake &nbsp;|&nbsp;
+              <span class="kbd-tag">SPACE</span> Stabilize
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 6 Menu Tiles -->
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-6 col-md-4">
+              <button class="menu-tile tile-garage js-nav-btn" data-target="garage">
+                <img src="assets/icons/garage.svg" alt="Garage" class="tile-svg">
+                <span class="tile-label">Garage</span>
+                <small class="tile-sub">3D Tune &amp; Upgrades</small>
+              </button>
+            </div>
+            <div class="col-6 col-md-4">
+              <button class="menu-tile tile-vehicles js-nav-btn" data-target="vehicles">
+                <img src="assets/vehicles/vehicle-emblems.svg" alt="Vehicles" class="tile-svg">
+                <span class="tile-label">Vehicles</span>
+                <small class="tile-sub">6 Unique Rides</small>
+              </button>
+            </div>
+            <div class="col-6 col-md-4">
+              <button class="menu-tile tile-maps js-nav-btn" data-target="maps">
+                <img src="assets/maps/map-badges.svg" alt="Maps" class="tile-svg">
+                <span class="tile-label">Maps</span>
+                <small class="tile-sub">8 Extreme Worlds</small>
+              </button>
+            </div>
+            <div class="col-6 col-md-4">
+              <button class="menu-tile tile-shop js-nav-btn" data-target="shop">
+                <img src="assets/icons/coin.svg" alt="Shop" class="tile-svg">
+                <span class="tile-label">Shop</span>
+                <small class="tile-sub">Perks &amp; Daily Bonus</small>
+              </button>
+            </div>
+            <div class="col-6 col-md-4">
+              <button class="menu-tile tile-achievements js-nav-btn" data-target="achievements">
+                <img src="assets/icons/trophy.svg" alt="Achievements" class="tile-svg">
+                <span class="tile-label">Achievements</span>
+                <small class="tile-sub" id="menu-ach-count">0 / 12 Unlocked</small>
+              </button>
+            </div>
+            <div class="col-6 col-md-4">
+              <button class="menu-tile tile-settings js-nav-btn" data-target="settings">
+                <i class="bi bi-gear-fill tile-bi text-info"></i>
+                <span class="tile-label">Settings</span>
+                <small class="tile-sub">Audio &amp; Graphics</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. GAMEPLAY SCREEN ================= -->
+  <section id="screen-game" class="app-screen">
+    <div id="game-stage">
+      <div id="game-webgl-container"></div>
+      <!-- 2D Canvas Overlay for Terrain Radar & Analog Tachometer -->
+      <canvas id="game-2d-canvas" width="320" height="110"></canvas>
+
+      <!-- Top HUD -->
+      <div class="game-hud-top">
+        <div class="hud-left-cluster">
+          <div class="hud-card hud-distance">
+            <small>DISTANCE</small>
+            <div><span id="hud-distance">0</span><span class="unit">m</span></div>
+            <div class="best-line">BEST: <span id="hud-best">0</span>m</div>
+          </div>
+          <div class="hud-card hud-coins">
+            <img src="assets/icons/coin.svg" alt="Coins" class="icon-24">
+            <div>
+              <small>COINS</small>
+              <div id="hud-coins" class="text-warning">0</div>
+            </div>
+          </div>
+          <div class="hud-card hud-fuel" id="hud-fuel-card">
+            <img src="assets/icons/fuel.svg" alt="Fuel" class="icon-24">
+            <div class="fuel-meter-wrap">
+              <div class="d-flex justify-content-between">
+                <small>FUEL</small>
+                <small id="hud-fuel-pct">100%</small>
+              </div>
+              <div class="fuel-bar-track">
+                <div id="hud-fuel-bar" class="fuel-bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right-cluster">
+          <div class="hud-card hud-vehicle-info d-none d-sm-flex">
+            <div>
+              <small id="hud-map-name">COUNTRYSIDE</small>
+              <div id="hud-vehicle-name" class="fw-bold">Trail Buggy</div>
+            </div>
+          </div>
+          <div class="hud-card hud-speed">
+            <img src="assets/icons/speed.svg" alt="Speed" class="icon-24">
+            <div>
+              <small>SPEED</small>
+              <div><span id="hud-speed">0</span> <span class="unit">km/h</span></div>
+            </div>
+          </div>
+          <button id="btn-game-pause" class="btn btn-dark hud-pause-btn" title="Pause (Esc / P)">
+            <i class="bi bi-pause-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Low Fuel Warning Banner -->
+      <div id="low-fuel-warning" class="low-fuel-banner d-none">
+        <i class="bi bi-exclamation-triangle-fill"></i> LOW FUEL! FIND A FUEL CAN!
+      </div>
+
+      <!-- Stunt & Collection Floating Notifications -->
+      <div id="stunt-feed" class="stunt-feed"></div>
+
+      <!-- Touch & Mouse Pedals -->
+      <div class="game-controls-layer">
+        <button id="pedal-brake" class="game-pedal pedal-brake" type="button" aria-label="Brake / Tilt Back">
+          <span class="pedal-tread"></span>
+          <span class="pedal-label">BRAKE</span>
+          <small class="pedal-key">A / ←</small>
+        </button>
+
+        <button id="btn-stabilize" class="btn-stabilize" type="button" aria-label="Air Stabilize / Handbrake">
+          <i class="bi bi-arrows-collapse"></i>
+          <span>STABILIZE</span>
+          <small>SPACE</small>
+        </button>
+
+        <button id="pedal-gas" class="game-pedal pedal-gas" type="button" aria-label="Gas / Tilt Forward">
+          <span class="pedal-tread"></span>
+          <span class="pedal-label">GAS</span>
+          <small class="pedal-key">D / →</small>
+        </button>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="game-modal-overlay d-none">
+        <div class="game-modal-card text-center">
+          <h2 class="mb-1">PAUSED</h2>
+          <p class="text-secondary small mb-4" id="pause-summary">Countryside • Trail Buggy</p>
+          <div class="d-grid gap-2">
+            <button id="btn-pause-resume" class="btn btn-success btn-lg fw-bold">
+              <i class="bi bi-play-fill me-1"></i> Resume Race
+            </button>
+            <button id="btn-pause-restart" class="btn btn-warning fw-bold">
+              <i class="bi bi-arrow-clockwise me-1"></i> Restart
+            </button>
+            <button id="btn-pause-garage" class="btn btn-outline-info fw-bold">
+              <i class="bi bi-wrench-adjustable me-1"></i> Garage
+            </button>
+            <button id="btn-pause-menu" class="btn btn-outline-light">
+              <i class="bi bi-house-fill me-1"></i> Main Menu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="game-modal-overlay d-none">
+        <div class="game-modal-card gameover-card text-center">
+          <div class="gameover-badge" id="go-reason-badge">DRIVER DOWN!</div>
+          <h2 class="gameover-title mb-1">GAME OVER</h2>
+          <p class="text-secondary small mb-3" id="go-subtitle">Head impacted terrain</p>
+
+          <div id="go-new-record" class="new-record-ribbon d-none">
+            <i class="bi bi-trophy-fill"></i> NEW DISTANCE RECORD!
+          </div>
+
+          <div class="go-stats-grid my-3">
+            <div class="go-stat-box">
+              <small>DISTANCE</small>
+              <strong id="go-distance">0 m</strong>
+            </div>
+            <div class="go-stat-box">
+              <small>COINS COLLECTED</small>
+              <strong class="text-warning" id="go-coins">+0</strong>
+            </div>
+            <div class="go-stat-box">
+              <small>STUNT BONUSES</small>
+              <strong class="text-info" id="go-bonuses">+0</strong>
+            </div>
+            <div class="go-stat-box go-stat-total">
+              <small>TOTAL EARNED</small>
+              <strong class="text-success" id="go-total">+0</strong>
+            </div>
+          </div>
+
+          <div class="go-stunt-tags mb-3" id="go-stunt-tags"></div>
+
+          <div class="d-grid gap-2">
+            <button id="btn-go-restart" class="btn btn-warning btn-lg fw-bold">
+              <i class="bi bi-arrow-clockwise me-1"></i> Restart
+            </button>
+            <div class="row g-2">
+              <div class="col-6">
+                <button id="btn-go-garage" class="btn btn-info w-100 fw-bold text-dark">
+                  <i class="bi bi-wrench-adjustable me-1"></i> Garage
+                </button>
+              </div>
+              <div class="col-6">
+                <button id="btn-go-menu" class="btn btn-outline-light w-100 fw-bold">
+                  <i class="bi bi-house-fill me-1"></i> Main Menu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. GARAGE SCREEN ================= -->
+  <section id="screen-garage" class="app-screen sub-screen">
+    <div class="container-fluid garage-layout py-3">
+      <div class="row g-3 h-100">
+        <!-- Left/Top: 3D Interactive Showcase -->
+        <div class="col-lg-7 d-flex flex-column">
+          <div class="garage-viewport-card flex-grow-1 position-relative">
+            <div id="garage-webgl-container" class="w-100 h-100"></div>
+
+            <div class="garage-overlay-top d-flex justify-content-between align-items-start">
+              <div>
+                <span class="badge text-bg-warning text-dark" id="garage-vehicle-class">ALL-TERRAIN</span>
+                <h3 class="mb-0 mt-1" id="garage-vehicle-name">Trail Buggy</h3>
+                <small class="text-secondary" id="garage-vehicle-desc">Agile starter hill climber</small>
+              </div>
+              <div class="btn-group btn-group-sm">
+                <button id="btn-garage-prev" class="btn btn-dark border-secondary" title="Previous Owned Vehicle">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <button id="btn-garage-spin" class="btn btn-dark border-secondary active" title="Toggle Auto-Rotate">
+                  <i class="bi bi-arrow-repeat"></i>
+                </button>
+                <button id="btn-garage-next" class="btn btn-dark border-secondary" title="Next Owned Vehicle">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="garage-drag-hint">
+              <i class="bi bi-hand-index-thumb"></i> Drag to rotate 360° • Scroll to zoom
+            </div>
+          </div>
+
+          <!-- Vehicle Performance Bars -->
+          <div class="glass-card p-3 mt-3">
+            <div class="row g-2" id="garage-stats-bars"></div>
+          </div>
+        </div>
+
+        <!-- Right: 6 Upgrade Modules -->
+        <div class="col-lg-5 d-flex flex-column">
+          <div class="glass-card p-3 flex-grow-1 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h4 class="mb-0">PERFORMANCE UPGRADES</h4>
+                <small class="text-secondary">Upgrades directly modify real-time vehicle physics</small>
+              </div>
+              <button id="btn-garage-play" class="btn btn-success fw-bold">
+                <i class="bi bi-play-fill"></i> DRIVE
+              </button>
+            </div>
+            <div id="garage-upgrades-list" class="row g-2 flex-grow-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. VEHICLES SCREEN ================= -->
+  <section id="screen-vehicles" class="app-screen sub-screen">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <h3 class="mb-1">VEHICLE FLEET</h3>
+          <p class="text-secondary mb-0">Each machine has unique weight, suspension, torque, and handling physics.</p>
+        </div>
+      </div>
+      <div id="vehicles-grid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. MAPS SCREEN ================= -->
+  <section id="screen-maps" class="app-screen sub-screen">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <h3 class="mb-1">WORLD TRACKS</h3>
+          <p class="text-secondary mb-0">Explore 8 unique environments with custom gravity, grip, and terrain physics.</p>
+        </div>
+      </div>
+      <div id="maps-grid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- ================= 6. SHOP SCREEN ================= -->
+  <section id="screen-shop" class="app-screen sub-screen">
+    <div class="container py-4">
+      <div class="mb-4">
+        <h3 class="mb-1">MECHANIC SHOP &amp; PERKS</h3>
+        <p class="text-secondary mb-0">Claim daily rewards, unlock permanent driving perks, and boost your earnings.</p>
+      </div>
+      <div id="shop-grid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- ================= 7. ACHIEVEMENTS SCREEN ================= -->
+  <section id="screen-achievements" class="app-screen sub-screen">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h3 class="mb-1">ACHIEVEMENTS</h3>
+          <p class="text-secondary mb-0">Complete challenges during races to claim coin bounties.</p>
+        </div>
+        <span class="badge text-bg-warning text-dark fs-6" id="ach-summary-badge">0 / 12</span>
+      </div>
+      <div id="achievements-grid" class="row g-3"></div>
+    </div>
+  </section>
+
+  <!-- ================= 8. SETTINGS SCREEN ================= -->
+  <section id="screen-settings" class="app-screen sub-screen">
+    <div class="container py-4" style="max-width: 760px;">
+      <div class="glass-card p-4">
+        <h3 class="mb-4"><i class="bi bi-sliders me-2 text-info"></i>GAME SETTINGS</h3>
+
+        <div class="setting-row">
+          <div>
+            <strong>Master Volume</strong>
+            <small class="d-block text-secondary">Controls all sound effects and engine audio</small>
+          </div>
+          <div class="d-flex align-items-center gap-2" style="width: 200px;">
+            <input type="range" class="form-range" id="setting-volume" min="0" max="100" value="75">
+            <span id="setting-volume-val" class="small fw-bold" style="width: 38px;">75%</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Engine Sound</strong>
+            <small class="d-block text-secondary">Dynamic RPM-reactive vehicle engine synthesizer</small>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="setting-engine-sfx" checked>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Sound Effects</strong>
+            <small class="d-block text-secondary">Coins, fuel pickup, jumps, crashes, and UI clicks</small>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="setting-sfx" checked>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Graphics Quality</strong>
+            <small class="d-block text-secondary">High enables real-time shadows and extra particles</small>
+          </div>
+          <select id="setting-quality" class="form-select form-select-sm w-auto bg-dark text-light border-secondary">
+            <option value="high">High (Shadows + FX)</option>
+            <option value="medium">Balanced</option>
+            <option value="low">Performance (Mobile)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Camera Shake</strong>
+            <small class="d-block text-secondary">Subtle impact shake on heavy landings and crashes</small>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="setting-shake" checked>
+          </div>
+        </div>
+
+        <div class="setting-row border-0 pt-4">
+          <div>
+            <strong class="text-danger">Reset All Progress</strong>
+            <small class="d-block text-secondary">Clears coins, unlocked vehicles, upgrades, maps, and records</small>
+          </div>
+          <button id="btn-reset-save" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-trash3 me-1"></i> Reset Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="app-toast-container"></div>
+
+  <!-- Vendor Libraries -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+  <!-- Assets / Procedural Textures -->
+  <script src="assets/textures/textures.js"></script>
+
+  <!-- Modular Game Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/terrain.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/vehicle.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/collectibles.js"></script>
+  <script src="js/garage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

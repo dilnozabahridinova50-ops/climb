@@ -1,0 +1,10 @@
+{
+  "enginePresets": {
+    "buggy": { "baseFreq": 52, "wave": "sawtooth", "filterFreq": 340 },
+    "dune": { "baseFreq": 62, "wave": "sawtooth", "filterFreq": 420 },
+    "jeep": { "baseFreq": 44, "wave": "sawtooth", "filterFreq": 280 },
+    "monster": { "baseFreq": 36, "wave": "square", "filterFreq": 240 },
+    "supercar": { "baseFreq": 74, "wave": "sawtooth", "filterFreq": 620 },
+    "rover": { "baseFreq": 95, "wave": "triangle", "filterFreq": 500 }
+  }
+}

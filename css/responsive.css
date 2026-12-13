@@ -1,0 +1,78 @@
+/* Responsive Breakpoints (Desktop, Tablet, Mobile Portrait & Landscape) */
+
+@media (max-width: 991.98px) {
+  .garage-viewport-card {
+    height: 320px;
+    min-height: 280px;
+  }
+  #game-2d-canvas {
+    width: 240px;
+    height: 86px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .menu-tile {
+    min-height: 112px;
+    padding: 12px 8px;
+  }
+  .tile-svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .game-hud-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+  .hud-card {
+    padding: 5px 9px;
+    border-radius: 11px;
+    gap: 6px;
+  }
+  .hud-card > div > div,
+  .hud-distance > div:first-of-type {
+    font-size: 0.98rem;
+  }
+  .fuel-meter-wrap {
+    width: 82px;
+  }
+  .hud-distance {
+    min-width: 82px;
+  }
+
+  .game-pedal {
+    width: 96px;
+    height: 108px;
+  }
+  .btn-stabilize {
+    right: 122px;
+    bottom: 14px;
+    width: 68px;
+    height: 54px;
+    font-size: 0.64rem;
+  }
+
+  #game-2d-canvas {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .game-pedal {
+    width: 98px;
+    height: 92px;
+  }
+  .btn-stabilize {
+    right: 124px;
+    bottom: 12px;
+    height: 50px;
+  }
+  #game-2d-canvas {
+    width: 220px;
+    height: 76px;
+    bottom: 10px;
+  }
+}

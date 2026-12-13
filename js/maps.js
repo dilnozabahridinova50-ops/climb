@@ -1,0 +1,251 @@
+/**
+ * World Maps Catalog: Terrain profiles, gravity, friction, atmosphere, and visual themes
+ */
+(function (global) {
+  'use strict';
+  const HCR = (global.HCR = global.HCR || {});
+
+  const MAPS = [
+    {
+      id: 'countryside',
+      name: 'Countryside',
+      price: 0,
+      unlockHint: 'Starter Track',
+      desc: 'Rolling green pastures, wooden fences, and smooth launch hills.',
+      gravity: -21.0,
+      frictionMult: 1.0,
+      fuelDrainMult: 1.0,
+      skyTop: '#0ea5e9',
+      skyBottom: '#bae6fd',
+      fogColor: '#bae6fd',
+      sunColor: '#fffbeb',
+      ambientColor: '#94a3b8',
+      groundTop: '#22c55e',
+      groundMid: '#854d0e',
+      groundDeep: '#451a03',
+      speckle: '#a16207',
+      dustColor: '#a16207',
+      propType: 'tree',
+      terrain: {
+        hillAmp: 4.2,
+        hillFreq: 0.036,
+        roughAmp: 0.75,
+        roughFreq: 0.16,
+        steepScale: 1.0,
+        jumpFreq: 0.022
+      }
+    },
+    {
+      id: 'desert',
+      name: 'Desert',
+      price: 2500,
+      unlockHint: '2,500 Coins',
+      desc: 'Scorching sand dunes with sharp crests and soft sandy grip.',
+      gravity: -21.0,
+      frictionMult: 0.88,
+      fuelDrainMult: 1.05,
+      skyTop: '#ea580c',
+      skyBottom: '#fde68a',
+      fogColor: '#fed7aa',
+      sunColor: '#fef08a',
+      ambientColor: '#d97706',
+      groundTop: '#f59e0b',
+      groundMid: '#d97706',
+      groundDeep: '#78350f',
+      speckle: '#fbbf24',
+      dustColor: '#fbbf24',
+      propType: 'cactus',
+      terrain: {
+        hillAmp: 5.4,
+        hillFreq: 0.032,
+        roughAmp: 0.55,
+        roughFreq: 0.14,
+        steepScale: 1.15,
+        jumpFreq: 0.028
+      }
+    },
+    {
+      id: 'arctic',
+      name: 'Arctic',
+      price: 5000,
+      unlockHint: '5,000 Coins',
+      desc: 'Frozen glaciers with slippery ice traction and steep snowdrifts.',
+      gravity: -21.0,
+      frictionMult: 0.68,
+      fuelDrainMult: 1.08,
+      skyTop: '#0f172a',
+      skyBottom: '#38bdf8',
+      fogColor: '#7dd3fc',
+      sunColor: '#e0f2fe',
+      ambientColor: '#64748b',
+      groundTop: '#f1f5f9',
+      groundMid: '#7dd3fc',
+      groundDeep: '#0369a1',
+      speckle: '#bae6fd',
+      dustColor: '#e0f2fe',
+      propType: 'pine',
+      terrain: {
+        hillAmp: 5.2,
+        hillFreq: 0.038,
+        roughAmp: 0.85,
+        roughFreq: 0.19,
+        steepScale: 1.18,
+        jumpFreq: 0.025
+      }
+    },
+    {
+      id: 'highway',
+      name: 'Highway',
+      price: 8500,
+      unlockHint: '8,500 Coins',
+      desc: 'High-speed asphalt ramps, long sweeping bridges, and massive grip.',
+      gravity: -21.5,
+      frictionMult: 1.24,
+      fuelDrainMult: 1.12,
+      skyTop: '#1e1b4b',
+      skyBottom: '#f43f5e',
+      fogColor: '#881337',
+      sunColor: '#fda4af',
+      ambientColor: '#6366f1',
+      groundTop: '#334155',
+      groundMid: '#1e293b',
+      groundDeep: '#0f172a',
+      speckle: '#64748b',
+      dustColor: '#94a3b8',
+      propType: 'lamp',
+      terrain: {
+        hillAmp: 4.8,
+        hillFreq: 0.026,
+        roughAmp: 0.35,
+        roughFreq: 0.11,
+        steepScale: 1.05,
+        jumpFreq: 0.034
+      }
+    },
+    {
+      id: 'cave',
+      name: 'Cave',
+      price: 12000,
+      unlockHint: '12,000 Coins',
+      desc: 'Subterranean glowing crystal cavern with jagged rocky climbs.',
+      gravity: -21.0,
+      frictionMult: 1.06,
+      fuelDrainMult: 1.08,
+      skyTop: '#090d16',
+      skyBottom: '#312e81',
+      fogColor: '#1e1b4b',
+      sunColor: '#a855f7',
+      ambientColor: '#4338ca',
+      groundTop: '#475569',
+      groundMid: '#334155',
+      groundDeep: '#0f172a',
+      speckle: '#c084fc',
+      dustColor: '#818cf8',
+      propType: 'crystal',
+      hasCeiling: true,
+      terrain: {
+        hillAmp: 5.5,
+        hillFreq: 0.044,
+        roughAmp: 1.25,
+        roughFreq: 0.24,
+        steepScale: 1.25,
+        jumpFreq: 0.022
+      }
+    },
+    {
+      id: 'moon',
+      name: 'Moon',
+      price: 18000,
+      unlockHint: '18,000 Coins',
+      desc: 'Low-gravity lunar craters — pull off triple & quadruple air flips!',
+      gravity: -8.4,
+      frictionMult: 0.94,
+      fuelDrainMult: 0.92,
+      skyTop: '#020617',
+      skyBottom: '#0f172a',
+      fogColor: '#020617',
+      sunColor: '#f8fafc',
+      ambientColor: '#475569',
+      groundTop: '#cbd5e1',
+      groundMid: '#64748b',
+      groundDeep: '#1e293b',
+      speckle: '#94a3b8',
+      dustColor: '#cbd5e1',
+      propType: 'crater',
+      isSpace: true,
+      terrain: {
+        hillAmp: 6.2,
+        hillFreq: 0.034,
+        roughAmp: 0.9,
+        roughFreq: 0.16,
+        steepScale: 1.2,
+        jumpFreq: 0.035
+      }
+    },
+    {
+      id: 'forest',
+      name: 'Forest',
+      price: 24000,
+      unlockHint: '24,000 Coins',
+      desc: 'Dense mossy woodlands with root bumps and steep emerald ridges.',
+      gravity: -21.0,
+      frictionMult: 0.98,
+      fuelDrainMult: 1.12,
+      skyTop: '#064e3b',
+      skyBottom: '#6ee7b7',
+      fogColor: '#34d399',
+      sunColor: '#d1fae5',
+      ambientColor: '#047857',
+      groundTop: '#15803d',
+      groundMid: '#57534e',
+      groundDeep: '#292524',
+      speckle: '#4ade80',
+      dustColor: '#78716c',
+      propType: 'mossTree',
+      terrain: {
+        hillAmp: 6.6,
+        hillFreq: 0.042,
+        roughAmp: 1.15,
+        roughFreq: 0.22,
+        steepScale: 1.32,
+        jumpFreq: 0.026
+      }
+    },
+    {
+      id: 'mountain',
+      name: 'Mountain',
+      price: 32000,
+      unlockHint: '32,000 Coins',
+      desc: 'Extreme alpine peaks, brutal inclines, and thrilling cliff drops.',
+      gravity: -21.5,
+      frictionMult: 1.02,
+      fuelDrainMult: 1.18,
+      skyTop: '#1d4ed8',
+      skyBottom: '#e0f2fe',
+      fogColor: '#bae6fd',
+      sunColor: '#ffffff',
+      ambientColor: '#64748b',
+      groundTop: '#e2e8f0',
+      groundMid: '#64748b',
+      groundDeep: '#1e293b',
+      speckle: '#94a3b8',
+      dustColor: '#cbd5e1',
+      propType: 'boulder',
+      terrain: {
+        hillAmp: 8.4,
+        hillFreq: 0.045,
+        roughAmp: 1.3,
+        roughFreq: 0.23,
+        steepScale: 1.48,
+        jumpFreq: 0.032
+      }
+    }
+  ];
+
+  HCR.Maps = {
+    CATALOG: MAPS,
+    getById(id) {
+      return MAPS.find((m) => m.id === id) || MAPS[0];
+    }
+  };
+})(window);
